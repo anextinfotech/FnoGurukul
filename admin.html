@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FNO Masterclass</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --font-main:'Outfit', sans-serif;
+            --color-primary: #4f46e5;
+            --color-bg: #f3f4f6;
+            --color-card: #ffffff;
+            --color-text: #1f2937;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--color-bg);
+            color: var(--color-text);
+            min-height: 100vh;
+        }
+
+        /* Login Overlay */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .login-card h2 {
+            margin-bottom: 1.5rem;
+            color: #111;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            margin-bottom: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: none; /* Hidden by default until login */
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            color: #111;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .btn-logout {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-info h3 {
+            font-size: 1.8rem;
+            color: #111;
+        }
+
+        .stat-info p {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        /* Table Section */
+        .table-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-download {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .btn-delete {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+
+        .btn-delete:hover {
+            background: #dc2626;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #6b7280;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #6b7280;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Login Overlay -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-card">
+            <h2><i class="fa-solid fa-lock"></i> Admin Access</h2>
+            <input type="email" id="adminEmail" class="login-input" placeholder="Enter Admin Email">
+            <input type="password" id="adminPassword" class="login-input" placeholder="Enter Admin Password">
+            <button class="btn-login" onclick="checkLogin()">Login to Dashboard</button>
+            <p id="loginError" style="color: red; margin-top: 10px; display: none;">Invalid Email or Password!</p>
+        </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-container" id="dashboardContent">
+        <div class="header">
+            <img src="fnogurukulgradientlogo1.png" alt="Logo" style="width: 220px; height: 40px;">
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('registrations')">Class Registrations</button>
+            <button class="tab-btn" onclick="switchTab('calls')">Call Bookings</button>
+            <button class="tab-btn" onclick="switchTab('contacts')">Contact Messages</button>
+        </div>
+
+        <!-- Registrations Tab -->
+        <div id="registrations-tab" class="tab-content active">
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #e0e7ff; color: #4f46e5;">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalLeads">0</h3>
+                        <p>Total Registrations</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #dcfce7; color: #10b981;">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="todayLeads">0</h3>
+                        <p>Registered Today</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Class Registrations</h2>
+                    <button class="btn-download" onclick="downloadCSV('registrations')">
+                        <i class="fa-solid fa-file-csv"></i> Download CSV
+                    </button>
+                </div>
+                
+                <div style="overflow-x: auto;">
+                    <table id="leadsTable">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>WhatsApp Number</th>
+                                <th>Exp / Capital / Goal</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Rows will be populated by JS -->
+                        </tbody>
+                    </table>
+                    <div id="emptyState" class="empty-state" style="display: none;">
+                        <i class="fa-solid fa-inbox" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <p>No class registrations found yet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call Bookings Tab -->
+        <div id="calls-tab" class="tab-content">
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #fae8ff; color: #a855f7;">
+                        <i class="fa-solid fa-phone-volume"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalCalls">0</h3>
+                        <p>Total Call Bookings</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #ffedd5; color: #f97316;">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="todayCalls">0</h3>
+                        <p>Booked For Today</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Call Bookings</h2>
+                    <button class="btn-download" onclick="downloadCSV('calls')">
+                        <i class="fa-solid fa-file-csv"></i> Download CSV
+                    </button>
+                </div>
+                
+                <div style="overflow-x: auto;">
+                    <table id="callsTable">
+                        <thead>
+                            <tr>
+                                <th>Booking Date & Slot</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>WhatsApp Number</th>
+                                <th>Request Time</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="callsTableBody">
+                            <!-- Rows will be populated by JS -->
+                        </tbody>
+                    </table>
+                    <div id="callsEmptyState" class="empty-state" style="display: none;">
+                        <i class="fa-solid fa-phone-slash" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <p>No call bookings found yet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contacts Tab -->
+        <div id="contacts-tab" class="tab-content">
+            <!-- Stats for Contacts -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #fff7ed; color: #ea580c;">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalContacts">0</h3>
+                        <p>Total Messages</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #f0f9ff; color: #0284c7;">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="todayContacts">0</h3>
+                        <p>Messages Today</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Contact Messages</h2>
+                    <button class="btn-download" onclick="downloadContactCSV()">
+                        <i class="fa-solid fa-file-csv"></i> Download CSV
+                    </button>
+                </div>
+                
+                <div style="overflow-x: auto;">
+                    <table id="contactsTable">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Subject</th>
+                                <th>Message</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contactTableBody">
+                            <!-- Rows will be populated by JS -->
+                        </tbody>
+                    </table>
+                    <div id="contactEmptyState" class="empty-state" style="display: none;">
+                        <i class="fa-solid fa-inbox" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <p>No messages found yet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let adminPassword ='';
+
+        // Check Login
+        function checkLogin() {
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            // Simple hardcoded check for UI access
+            if(email ==="admin@fnogurukul.com" && password ==="sibsir@admin123") {
+                adminPassword = password; // Store for API calls
+                document.getElementById('loginOverlay').style.display ='none';
+                document.getElementById('dashboardContent').style.display ='block';
+                loadData();
+            } else {
+                document.getElementById('loginError').style.display ='block';
+            }
+        }
+
+        // Logout
+        function logout() {
+            location.reload();
+        }
+
+        // Switch Tab
+        function switchTab(tabName) {
+            // Update Buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update Content
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+        }
+
+        // Load Data
+        function loadData() {
+            loadRegistrations();
+            loadContacts();
+        }
+
+        let currentLeads = [];
+        let currentCalls = [];
+        let currentContacts = [];
+
+        function loadRegistrations() {
+            fetch(`get_leads.php?password=${encodeURIComponent(adminPassword)}`)
+            .then(res => res.json())
+            .then(allData => {
+                // Map Original Indices FIRST to ensure delete works correctly
+                const mappedData = allData.map((item, index) => ({...item, originalIndex: index}));
+
+                // Separate Data
+                currentLeads = mappedData.filter(item => item.goal !=='Call Booking');
+                currentCalls = mappedData.filter(item => item.goal ==='Call Booking');
+                
+                renderRegistrations(currentLeads);
+                renderCalls(currentCalls);
+            })
+            .catch(err => console.error(err));
+        }
+
+        function renderRegistrations(leads) {
+            const tableBody = document.getElementById('tableBody');
+            const emptyState = document.getElementById('emptyState');
+            
+            // Stats
+            document.getElementById('totalLeads').innerText = leads.length;
+            const todayISO = new Date().toISOString().split('T')[0];
+            const todayCount = leads.filter(lead => lead.date.startsWith(todayISO)).length;
+            document.getElementById('todayLeads').innerText = todayCount;
+
+            tableBody.innerHTML ='';
+            if(leads.length === 0) {
+                emptyState.style.display ='block';
+            } else {
+                emptyState.style.display ='none';
+                // Show newest first
+                leads.reverse().forEach(lead => {
+                    const row = `
+                        <tr>
+                            <td>${lead.date}</td>
+                            <td>${lead.name}</td>
+                            <td>${lead.email}</td>
+                            <td>${lead.phone}</td>
+                            <td>
+                                <div><small>Exp:</small> <b>${lead.experience ||'-'}</b></div>
+                                <div><small>Cap:</small> <b>${lead.capital ||'-'}</b></div>
+                                <div><small>Goal:</small> <b>${lead.goal ||'-'}</b></div>
+                            </td>
+                            <td>
+                                <button class="btn-delete" onclick="deleteLead(${lead.originalIndex})">
+                                    <i class="fa-solid fa-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                    tableBody.innerHTML += row;
+                });
+            }
+        }
+
+        function renderCalls(calls) {
+            const tableBody = document.getElementById('callsTableBody');
+            const emptyState = document.getElementById('callsEmptyState');
+            
+            // Stats
+            document.getElementById('totalCalls').innerText = calls.length;
+            const todayISO = new Date().toISOString().split('T')[0];
+            const todayCount = calls.filter(lead => lead.date.startsWith(todayISO)).length;
+            document.getElementById('todayCalls').innerText = todayCount;
+
+            tableBody.innerHTML ='';
+            if(calls.length === 0) {
+                emptyState.style.display ='block';
+            } else {
+                emptyState.style.display ='none';
+                calls.reverse().forEach(lead => {
+                    const row = `
+                        <tr>
+                            <td>
+                                <div style="color:#4f46e5; font-weight:600;">${lead.booking_date ||'Unknown'}</div>
+                                <div style="font-size:0.9rem;">${lead.time_slot ||'-'}</div>
+                            </td>
+                            <td>${lead.name}</td>
+                            <td>${lead.email}</td>
+                            <td>${lead.phone}</td>
+                            <td>${lead.date}</td>
+                            <td>
+                                <button class="btn-delete" onclick="deleteLead(${lead.originalIndex})">
+                                    <i class="fa-solid fa-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                    tableBody.innerHTML += row;
+                });
+            }
+        }
+
+        function loadContacts() {
+            fetch(`get_contacts.php?password=${encodeURIComponent(adminPassword)}`)
+            .then(res => res.json())
+            .then(contacts => {
+                currentContacts = contacts;
+                const tableBody = document.getElementById('contactTableBody');
+                const emptyState = document.getElementById('contactEmptyState');
+                
+                // Update Stats
+                document.getElementById('totalContacts').innerText = contacts.length;
+                
+                const todayISO = new Date().toISOString().split('T')[0];
+                const todayCount = contacts.filter(contact => contact.date.startsWith(todayISO)).length;
+                document.getElementById('todayContacts').innerText = todayCount;
+
+                // Populate Table
+                tableBody.innerHTML ='';
+                if(contacts.length === 0) {
+                    emptyState.style.display ='block';
+                } else {
+                    emptyState.style.display ='none';
+                    // Show newest first
+                    contacts.map((contact, index) => ({...contact, originalIndex: index}))
+                            .reverse()
+                            .forEach(contact => {
+                        const row = `
+                            <tr>
+                                <td>${contact.date}</td>
+                                <td>${contact.firstName} ${contact.lastName}</td>
+                                <td>${contact.email}</td>
+                                <td>${contact.subject}</td>
+                                <td>${contact.message}</td>
+                                <td>
+                                    <button class="btn-delete" onclick="deleteContact(${contact.originalIndex})">
+                                        <i class="fa-solid fa-trash"></i> Delete
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                        tableBody.innerHTML += row;
+                    });
+                }
+            })
+            .catch(err => console.error(err));
+        }
+
+        // Delete Lead
+        function deleteLead(index) {
+            if(confirm('Are you sure you want to delete this entry?')) {
+                fetch('delete_item.php', {
+                    method:'POST',
+                    headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({
+                        password: adminPassword,
+                        type:'lead',
+                        index: index
+                    })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if(data.status ==='success') {
+                        loadRegistrations();
+                    } else {
+                        alert('Failed to delete:' + data.message);
+                    }
+                });
+            }
+        }
+
+        // Delete Contact
+        function deleteContact(index) {
+            if(confirm('Are you sure you want to delete this message?')) {
+                fetch('delete_item.php', {
+                    method:'POST',
+                    headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({
+                        password: adminPassword,
+                        type:'contact',
+                        index: index
+                    })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if(data.status ==='success') {
+                        loadContacts();
+                    } else {
+                        alert('Failed to delete:' + data.message);
+                    }
+                });
+            }
+        }
+
+        // Download CSV for Registrations/Calls
+        function downloadCSV(type) {
+            let data = [];
+            let filename ="export.csv";
+            let headers = [];
+            let rows = [];
+
+            if (type ==='registrations') {
+                data = currentLeads; // Uses filtered list from loadRegistrations
+                if(data.length === 0) { alert("No registrations to download!"); return; }
+                filename ="fno_registrations.csv";
+                headers = ["Date","Name","Email","Phone","Experience","Capital","Goal"];
+                rows = data.map(lead => `"${lead.date}","${lead.name}","${lead.email}","${lead.phone}","${lead.experience||''}","${lead.capital||''}","${lead.goal||''}"`);
+            } else if (type ==='calls') {
+                data = currentCalls; // Uses filtered list from loadRegistrations
+                if(data.length === 0) { alert("No calls to download!"); return; }
+                filename ="fno_call_bookings.csv";
+                headers = ["Booking Date","Slot","Name","Email","Phone","Request Time"];
+                rows = data.map(lead => `"${lead.booking_date}","${lead.time_slot}","${lead.name}","${lead.email}","${lead.phone}","${lead.date}"`);
+            }
+
+            const csvContent = [headers.join(","), ...rows].join("\n");
+            downloadFile(csvContent, filename);
+        }
+
+        // Download CSV for Contacts
+        function downloadContactCSV() {
+            if(currentContacts.length === 0) {
+                alert("No data to download!");
+                return;
+            }
+
+            const headers = ["Date","First Name","Last Name","Email","Subject","Message"];
+            const csvContent = [
+                headers.join(","),
+                ...currentContacts.map(c => `"${c.date}","${c.firstName}","${c.lastName}","${c.email}","${c.subject}","${c.message.replace(/"/g,'""')}"`)
+            ].join("\n");
+
+            downloadFile(csvContent,"fno_contact_messages.csv");
+        }
+
+        // Helper for download
+        function downloadFile(content, fileName) {
+            const blob = new Blob([content], { type:'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", fileName);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Allow Enter key for login
+        document.getElementById('adminPassword').addEventListener('keypress', function (e) {
+            if (e.key ==='Enter') {
+                checkLogin();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - FNO Gurukul</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .blog-hero {
+            padding: 8rem 0 4rem 0;
+            text-align: center;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            padding-bottom: 6rem;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .blog-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #e0e7ff;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-date {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: #111;
+            line-height: 1.4;
+        }
+
+        .blog-excerpt {
+            font-size: 0.95rem;
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .read-more {
+            color: var(--color-primary);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .blog-hero {
+                padding: 6rem 0 3rem 0;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding-bottom: 4rem;
+            }
+
+            .blog-title {
+                font-size: 1.15rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Elements -->
+    <div class="background-gradient">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="/" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.5rem;">
+                    <img src="fnogurukulgradientlogo1.png" alt="Logo">
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="/#about">Story</a>
+                <a href="/#live-class">Live Session <span class="blink-text">FREE</span></a>
+                <a href="/#why-choose">Edge</a>
+                <a href="/#reviews">Success Stories</a>
+                <a href="/#faq">FAQ</a>
+                <a href="blog" class="active">Insights</a>
+                <a href="contact">Contact</a>
+            </div>
+            <a href="/#registerModal" class="btn btn-login">Enroll Now</a>
+            <div class="hamburger">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Header -->
+    <header class="blog-hero">
+        <div class="container">
+            <div class="badge-pill">Latest Insights</div>
+            <h1 class="section-title">Market <span class="highlight-text">Analysis & Tips</span></h1>
+            <p class="subtext centered-subtext">Stay updated with the latest trends, strategies, and market movements.</p>
+        </div>
+    </header>
+
+    <!-- Blog Grid -->
+    <section class="container">
+        <div class="blog-grid" id="blogGrid">
+            <!-- Blog Card 1 -->
+            <div class="blog-card">
+                <img src="https://hycm.s3.amazonaws.com/public/files/articles/how_to_trade.webp" alt="Understanding Option Greeks" class="blog-img">
+                <div class="blog-content">
+                    <span class="blog-date"><i class="fa-regular fa-calendar"></i> Dec 10, 2025</span>
+                    <h3 class="blog-title">Understanding Option Greeks</h3>
+                    <p class="blog-excerpt">Delta, Gamma, Theta, Vega - decode the DNA of options pricing to make smarter trades.</p>
+                    <a href="blog-post.html?id=0" class="read-more">Read Article <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Blog Card 2 -->
+            <div class="blog-card">
+                <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=800&q=80" alt="Risk Management 101" class="blog-img">
+                <div class="blog-content">
+                    <span class="blog-date"><i class="fa-regular fa-calendar"></i> Dec 08, 2025</span>
+                    <h3 class="blog-title">Risk Management 101</h3>
+                    <p class="blog-excerpt">Why 90% of traders fail and how position sizing can save your capital from blowing up.</p>
+                    <a href="blog-post.html?id=1" class="read-more">Read Article <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Blog Card 3 -->
+            <div class="blog-card">
+                <img src="https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=800&q=80" alt="Price Action vs Indicators" class="blog-img">
+                <div class="blog-content">
+                    <span class="blog-date"><i class="fa-regular fa-calendar"></i> Dec 05, 2025</span>
+                    <h3 class="blog-title">Price Action vs Indicators</h3>
+                    <p class="blog-excerpt">Stop relying on lagging indicators. Learn to read the raw language of the market candles.</p>
+                    <a href="blog-post.html?id=2" class="read-more">Read Article <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- Detailed Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Brand -->
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <a href="/">
+                            <img src="fnogurukulmainlogofooter.png" alt="Logo">
+                        </a>
+                    </div>
+                    <p class="footer-desc">
+                        Equipping students to think, design, and build strategies like institutions—while shaping professional market careers.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/mrsib/"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://www.instagram.com/fnogurukul_official/"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@sibashish.acharya"><i class="fa-brands fa-youtube"></i></a>
+                        <!-- <a href="#"><i class="fa-brands fa-twitter"></i></a> -->
+                        
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="/#about">About Mentor</a></li>
+                        <li><a href="/#live-class">Live Session</a></li>
+                        <li><a href="/#curriculum">Curriculum</a></li>
+                        <li><a href="/#reviews">Success Stories</a></li>
+                        <li><a href="/#faq">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Contact -->
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="contact-list">
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>hr@fnogurukul.com</span>
+                        </li>
+                        <li>
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span>+91 7003311794</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span> Block 8, 1001, Elita Garden Vista, New Town<br>Kolkata</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Legal -->
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="privacy-policy">Privacy Policy</a></li>
+                        <li><a href="terms-conditions">Terms & Conditions</a></li>
+                        <!-- <li><a href="#">Refund Policy</a></li> -->
+                        <!-- <li><a href="#">Disclaimer</a></li> -->
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">© 2025 FNO GURUKUL. All rights reserved.</p>
+                <p class="developer-text" style="font-size: 0.8rem; color: #64748b; margin-top: 0.5rem;">
+                    Designed and Developed by <a href="https://www.anextinfotech.com/" target="_blank" style="color: #818cf8; text-decoration: none; transition: color 0.3s;">Anextinfotech</a>
+                </p>
+                
+                <div style="margin-top: 1rem; display: none;" id="adminPanel">
+                    <a href="#" id="downloadLeadsBtn" style="color: #334155; font-size: 0.8rem; text-decoration: none; border: 1px solid #334155; padding: 2px 8px; border-radius: 4px;">
+                        <i class="fa-solid fa-download"></i> Admin: Download Leads (Excel)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Widget -->
+    <div class="whatsapp-widget">
+        <a href="https://wa.me/917003311794" target="_blank" title="Chat with us on WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Static blog data is now hardcoded in HTML for simplicity as requested.
+        // This script block can be removed if no other logic is needed.
+    </script>
+</body>
+</html>

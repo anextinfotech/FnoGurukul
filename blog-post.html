@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post - FNO Gurukul</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .post-hero {
+            position: relative;
+            height: 60vh;
+            min-height: 400px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            color: white;
+        }
+
+        .post-hero::before {
+            content:'';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.2));
+        }
+
+        .post-hero-content {
+            position: relative;
+            z-index: 1;
+            padding-bottom: 4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .post-date {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .post-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .post-body {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .post-body h2, .post-body h3 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #111;
+        }
+
+        .post-body p {
+            margin-bottom: 1.5rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-primary);
+            font-weight: 600;
+            text-decoration: none;
+            margin-bottom: 2rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" style="background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); position: fixed; width: 100%; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <div class="container nav-container">
+             <div class="logo">
+                <a href="/" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.5rem;">
+                    <img src="fnogurukulgradientlogo1.png" alt="Logo">
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="/#about">Story</a>
+                <a href="/#live-class">Live Session <span class="blink-text">FREE</span></a>
+                <a href="/#why-choose">Edge</a>
+                <a href="/#reviews">Success Stories</a>
+                <a href="/#faq">FAQ</a>
+                <a href="blog">Insights</a>
+                <a href="contact">Contact</a>
+            </div>
+            <a href="/#registerModal" class="btn btn-login">Enroll Now</a>
+            <div class="hamburger">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Post Hero -->
+    <header class="post-hero" id="postHero">
+        <div class="container post-hero-content">
+            <span class="post-date" id="postDate"></span>
+            <h1 class="post-title" id="postTitle">Loading...</h1>
+        </div>
+    </header>
+
+    <!-- Post Content -->
+    <article class="post-body">
+        <a href="blog" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Blogs</a>
+        <div id="postContent">
+            <!-- Content will be injected here -->
+        </div>
+    </article>
+
+        <!-- Detailed Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Brand -->
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <a href="/">
+                            <img src="fnogurukulmainlogofooter.png" alt="Logo">
+                        </a>
+                    </div>
+                    <p class="footer-desc">
+                        Equipping students to think, design, and build strategies like institutions—while shaping professional market careers.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/mrsib/"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://www.instagram.com/fnogurukul_official/"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@sibashish.acharya"><i class="fa-brands fa-youtube"></i></a>
+                        <!-- <a href="#"><i class="fa-brands fa-twitter"></i></a> -->
+                        
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="/#about">About Mentor</a></li>
+                        <li><a href="/#live-class">Live Session</a></li>
+                        <li><a href="/#curriculum">Curriculum</a></li>
+                        <li><a href="/#reviews">Success Stories</a></li>
+                        <li><a href="/#faq">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Contact -->
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="contact-list">
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>hr@fnogurukul.com</span>
+                        </li>
+                        <li>
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span>+91 7003311794</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span> Block 8, 1001, Elita Garden Vista, New Town<br>Kolkata</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Legal -->
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="privacy-policy">Privacy Policy</a></li>
+                        <li><a href="terms-conditions">Terms & Conditions</a></li>
+                        <!-- <li><a href="#">Refund Policy</a></li> -->
+                        <!-- <li><a href="#">Disclaimer</a></li> -->
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">© 2025 FNO GURUKUL. All rights reserved.</p>
+                <p class="developer-text" style="font-size: 0.8rem; color: #64748b; margin-top: 0.5rem;">
+                    Designed and Developed by <a href="https://www.anextinfotech.com/" target="_blank" style="color: #818cf8; text-decoration: none; transition: color 0.3s;">Anextinfotech</a>
+                </p>
+                
+                <div style="margin-top: 1rem; display: none;" id="adminPanel">
+                    <a href="#" id="downloadLeadsBtn" style="color: #334155; font-size: 0.8rem; text-decoration: none; border: 1px solid #334155; padding: 2px 8px; border-radius: 4px;">
+                        <i class="fa-solid fa-download"></i> Admin: Download Leads (Excel)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const postId = parseInt(urlParams.get('id'));
+            
+            // Static Blog Data (Matches blog.html)
+            const blogs = [
+                {
+                    title:"Understanding Option Greeks",
+                    date:"Dec 10, 2025",
+                    excerpt:"Delta, Gamma, Theta, Vega - decode the DNA of options pricing to make smarter trades.",
+                    image:"https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=800&q=80",
+                    content: `
+                        <p>Options trading is not just about predicting the direction of the market; it's about understanding how different factors affect the price of an option. These factors are known as the"Greeks".</p>
+                        <h3>1. Delta</h3>
+                        <p>Delta measures how much an option's price is expected to move for every $1 change in the underlying asset. It essentially tells you the probability of the option expiring in-the-money.</p>
+                        <h3>2. Theta</h3>
+                        <p>Theta represents time decay. As an option gets closer to its expiration date, it loses value. Theta tells you how much value the option will lose each day.</p>
+                        <h3>3. Vega</h3>
+                        <p>Vega measures the option's sensitivity to changes in the volatility of the underlying asset. Higher volatility generally increases option premiums.</p>
+                        <p>Mastering these Greeks is essential for any serious F&O trader.</p>
+                    `
+                },
+                {
+                    title:"Risk Management 101",
+                    date:"Dec 08, 2025",
+                    excerpt:"Why 90% of traders fail and how position sizing can save your capital from blowing up.",
+                    image:"https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=800&q=80",
+                    content: `
+                        <p>The number one rule of trading is to survive. You cannot trade if you lose all your capital. This is where risk management comes in.</p>
+                        <h3>The 2% Rule</h3>
+                        <p>Never risk more than 2% of your total trading capital on a single trade. This ensures that even a string of losses won't wipe you out.</p>
+                        <h3>Position Sizing</h3>
+                        <p>Don't just buy a random number of lots. Calculate your position size based on your stop loss and your risk per trade.</p>
+                        <p>Remember, profitable traders are not those who never lose, but those who manage their losses effectively.</p>
+                    `
+                },
+                {
+                    title:"Price Action vs Indicators",
+                    date:"Dec 05, 2025",
+                    excerpt:"Stop relying on lagging indicators. Learn to read the raw language of the market candles.",
+                    image:"https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=800&q=80",
+                    content: `
+                        <p>Many new traders clutter their charts with dozens of indicators—RSI, MACD, Bollinger Bands, etc. While these can be helpful, they are all"lagging" indicators, meaning they tell you what has already happened.</p>
+                        <h3>The Power of Price Action</h3>
+                        <p>Price action is the study of the movement of price itself. By analyzing candlestick patterns, support and resistance levels, and trendlines, you can get a much clearer picture of market sentiment.</p>
+                        <p>Price is the only leading indicator. Learn to listen to what it's telling you.</p>
+                    `
+                }
+            ];
+
+            if (isNaN(postId) || postId < 0 || postId >= blogs.length) {
+                console.error("Invalid Post ID:", postId);
+                document.getElementById('postTitle').textContent ="Article Not Found";
+                document.getElementById('postContent').innerHTML ="<p>Sorry, the article you are looking for does not exist.</p>";
+                return;
+            }
+
+            const post = blogs[postId];
+
+            // Populate Data
+            document.title = `${post.title} - FNO Gurukul`;
+            
+            if(post.image) {
+                document.getElementById('postHero').style.backgroundImage = `url('${post.image}')`;
+            }
+            
+            document.getElementById('postDate').textContent = post.date;
+            document.getElementById('postTitle').textContent = post.title;
+            
+            if(post.content) {
+                document.getElementById('postContent').innerHTML = post.content;
+            } else {
+                document.getElementById('postContent').innerHTML ="<p>Content is empty.</p>";
+            }
+        });
+    </script>
+    <!-- WhatsApp Widget -->
+    <div class="whatsapp-widget">
+        <a href="https://wa.me/917003311794" target="_blank" title="Chat with us on WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+</body>
+</html>
